@@ -32,7 +32,7 @@ git log --oneline
 ## 三、提交历史
 
 ```
-6c0d3a1 docs: 更新Git仓库地址为GitHub线上地址
+fe6f3a1 docs: 更新Git仓库地址为GitHub线上地址 https://github.com/w-web-c/HealthHub
 38431f1 docs: 新增Git仓库说明并在README标注仓库地址
 057d123 docs: 补齐Git仓库地址与HBuilder运行证据，依赖对齐HBuilder编译器
 5063f78 feat: 医药健康科普平台 HealthHub 全套重做（任务0-6，王仕雄2420505348）
@@ -41,7 +41,9 @@ git log --oneline
 - `5063f78`：任务 0–6 全套交付（后端 / PC 端 / 移动端 / 文档 / AIGC 素材 / 演示视频 / 提交包）。
 - `057d123`：补充 HBuilder 运行截图证据、依赖版本对齐。
 - `38431f1`：新增仓库说明文档。
-- `6c0d3a1`：仓库地址更新为 GitHub 线上地址 `w-web-c/HealthHub`。
+- `fe6f3a1`：仓库地址更新为 GitHub 线上地址 `w-web-c/HealthHub`。
+
+> 提交历史可用 `git log --oneline` 实时查看，以仓库实际记录为准。
 
 ## 四、仓库内容结构
 
