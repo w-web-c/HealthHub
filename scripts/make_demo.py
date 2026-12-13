@@ -1,50 +1,61 @@
 # -*- coding: utf-8 -*-
-"""生成2分钟演示视频：截图轮播 + 标题字幕卡 + 科普配音背景音
+"""生成2分钟演示视频：真实页面截图轮播 + 科普配音背景音。
 注意：这是截图合成的演示视频（非实时录屏），如实标注。
+修复记录：2026-12-13 重新截取 PC 管理端登录页/数据看板（原图为无法访问错误页），
+         并修正原脚本 -t 70 导致画面只有 70 秒的截断 bug，改为画面铺满 120 秒。
 """
 import subprocess, os
+
 D = 'docs/截图证据'
 OUT = 'docs/演示视频/演示视频_截图合成.mp4'
 AUDIO = 'assets/audio/narration_water_v1_tts.mp3'
-FONT = r'C\:/Windows/Fonts/msyh.ttc'
-slides = [
-    ('pc_login.png', '健康科普平台 HealthHub', 'PC 管理端 · 登录页'),
-    ('mobile_home.png', '移动端首页', '搜索 / 分类 / 文章卡片 / AI 配音'),
-    ('mobile_detail.png', '文章详情', 'AI 配音播放器 + AIGC 合规声明'),
-    ('mobile_category.png', '分类浏览', '五类健康科普'),
-    ('mobile_qa.png', '健康问答', '提交问题 / 管理员审核发布'),
-    ('mobile_mine.png', '我的 · 合规声明', '素材来源与授权说明'),
+TOTAL = 120  # 视频总时长（秒）
+SLIDES = [
+    'pc_login.png',        # PC 管理端登录页（重新截取）
+    'pc_admin_5174.png',   # PC 管理端数据看板（重新截取）
+    'mobile_home.png',     # 移动端首页
+    'mobile_detail.png',   # 文章详情
+    'mobile_category.png', # 分类浏览
+    'mobile_qa.png',       # 健康问答
+    'mobile_mine.png',     # 我的·合规声明
 ]
-# 每段时长(秒)：标题卡2s + 截图10s，共约72s；配70s音频
-CLIP = 20
+N = len(SLIDES)
+CLIP = TOTAL / N  # 每段时长，7 段共 120 秒
+
+# 1) 每段截图缩放铺满 1280x720（保持比例，补白边），等长拼接成 120 秒无声视频
 inputs, filters = [], []
-for i, (img, title, sub) in enumerate(slides):
-    inputs += ['-loop', '1', '-t', str(CLIP), '-i', f'{D}/{img}']
-    # 图片缩放铺满 1280x720
-    filters.append(f'[{i}:v]scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2:#f5f7f9,setsar=1[v{i}]')
-# 串行拼接各段
-n = len(slides)
-concat = ''.join(f'[v{i}][t{i}]' for i in range(n))
-filters.append(concat + f'concat=n={n}:v=1:a=0[cat]')
-# 片头标题卡（用color源+drawtext）
-filters.insert(0, f'color=c=#2e7d5b:s=1280x720:d=3,drawtext=fontfile={FONT}:text=%{{...}}:fontsize=60:fontcolor=white:x=(w-tw)/2:y=(h-th)/2[head]')
-# 简化：不做片头动态字，直接拼接截图段 + 整体drawtext用标题列表太复杂，改成静态标注在视频开头
-# 重新组装：只用截图段拼接
-filters = [f for f in filters if 'color=c=' not in f]
-concat = ''.join(f'[v{i}]' for i in range(n))
-filters = [f'[{i}:v]scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2:#f5f7f9,setsar=1[v{i}]' for i in range(n)]
-filters.append(concat + f'concat=n={n}:v=1:a=0[v]')
+for i, img in enumerate(SLIDES):
+    inputs += ['-loop', '1', '-t', f'{CLIP:.3f}', '-i', f'{D}/{img}']
+    filters.append(
+        f'[{i}:v]scale=1280:720:force_original_aspect_ratio=decrease,'
+        f'pad=1280:720:(ow-iw)/2:(oh-ih)/2:#f5f7f9,setsar=1,fps=25[v{i}]'
+    )
+concat = ''.join(f'[v{i}]' for i in range(N))
+filters.append(f'{concat}concat=n={N}:v=1:a=0[v]')
 fc = ';'.join(filters)
-cmd = ['ffmpeg', '-y'] + inputs + ['-filter_complex', fc, '-map', '[v]', '-c:v', 'libx264', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-t', '70', OUT]
+
+silent = OUT.replace('.mp4', '_silent.mp4')
+cmd = ['ffmpeg', '-y'] + inputs + [
+    '-filter_complex', fc, '-map', '[v]',
+    '-c:v', 'libx264', '-preset', 'medium', '-pix_fmt', 'yuv420p',
+    '-r', '25', silent,
+]
 r = subprocess.run(cmd, capture_output=True, text=True)
-print('VIDEO', 'OK' if r.returncode==0 else 'FAIL')
-if r.returncode: print(r.stderr[-600:])
-# 混入音频（科普配音，作为背景讲解）
-if r.returncode == 0:
-    tmp = OUT.replace('.mp4', '_silent.mp4')
-    os.rename(OUT, tmp)
-    cmd2 = ['ffmpeg','-y','-i',tmp,'-stream_loop','2','-i',AUDIO,'-c:v','copy','-c:a','aac','-b:a','96k','-t','120','-map','0:v:0','-map','1:a:0',OUT]
-    r2 = subprocess.run(cmd2, capture_output=True, text=True)
-    print('AUDIO', 'OK' if r2.returncode==0 else 'FAIL')
-    if r2.returncode: print(r2.stderr[-400:])
-    else: os.remove(tmp)
+print('VIDEO', 'OK' if r.returncode == 0 else 'FAIL')
+if r.returncode:
+    print(r.stderr[-800:])
+    raise SystemExit(1)
+
+# 2) 混入科普配音作为背景讲解，循环音频铺满 120 秒
+cmd2 = [
+    'ffmpeg', '-y', '-i', silent, '-stream_loop', '-1', '-i', AUDIO,
+    '-c:v', 'copy', '-c:a', 'aac', '-b:a', '96k',
+    '-t', str(TOTAL), '-map', '0:v:0', '-map', '1:a:0', '-shortest', OUT,
+]
+r2 = subprocess.run(cmd2, capture_output=True, text=True)
+print('AUDIO', 'OK' if r2.returncode == 0 else 'FAIL')
+if r2.returncode:
+    print(r2.stderr[-800:])
+else:
+    os.remove(silent)
+    print('OUTPUT', OUT)
