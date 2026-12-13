@@ -39,3 +39,10 @@ final-project-redo/
 | 素材与合规 | 15 | 素材齐全、AI 标识、授权清单、提示词可追溯 ✅ |
 | 测试与部署 | 10 | 28 用例全过、build 成功、演示视频 ✅ |
 | 答辩 | 10 | 讲解脚本 + 常见追问准备 ✅ |
+
+## Git 仓库地址
+
+- **仓库路径**：`C:\Users\Administrator\Desktop\vsc\HealthHub.git`（本地裸仓库，可离线克隆）
+- **克隆命令**：`git clone "C:/Users/Administrator/Desktop/vsc/HealthHub.git"`
+- **默认分支**：`master`　**受控文件**：168 个　**提交历史**：`057d123` → `5063f78`
+- 详细说明与迁移线上托管步骤见 [`docs/Git仓库说明.md`](docs/Git仓库说明.md)。
