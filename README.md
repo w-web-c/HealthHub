@@ -42,7 +42,8 @@ final-project-redo/
 
 ## Git 仓库地址
 
-- **仓库路径**：`C:\Users\Administrator\Desktop\vsc\HealthHub.git`（本地裸仓库，可离线克隆）
-- **克隆命令**：`git clone "C:/Users/Administrator/Desktop/vsc/HealthHub.git"`
-- **默认分支**：`master`　**受控文件**：168 个　**提交历史**：`057d123` → `5063f78`
-- 详细说明与迁移线上托管步骤见 [`docs/Git仓库说明.md`](docs/Git仓库说明.md)。
+- **线上仓库地址（提交所用）**：**https://github.com/w-web-c/HealthHub**（Public，可直接访问）
+- **克隆命令**：`git clone https://github.com/w-web-c/HealthHub.git`
+- **默认分支**：`master`　**受控文件**：169 个
+- 本地备份裸仓库：`C:\Users\Administrator\Desktop\vsc\HealthHub.git`
+- 详细说明见 [`docs/Git仓库说明.md`](docs/Git仓库说明.md)。
