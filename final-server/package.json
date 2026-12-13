@@ -1,0 +1,13 @@
+{
+  "name": "healthhub-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "综合大作业：健康科普平台 Express 后端（分层结构 + 鉴权 + 限流 + 脱敏）",
+  "main": "app.js",
+  "scripts": { "start": "node app.js" },
+  "dependencies": {
+    "express": "^4.19.2",
+    "better-sqlite3": "^11.3.0",
+    "cors": "^2.8.5"
+  }
+}

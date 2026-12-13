@@ -1,0 +1,4 @@
+node_modules/
+final-mobile/dist/
+final-admin/dist/
+final-server/data/*.db

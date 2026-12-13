@@ -1,0 +1,12 @@
+PASS  登录接口可用  status=200
+PASS  密码不明文存储  响应不含 password 字段
+PASS  SQL注入防护(参数化)  返回 0 条，未泄漏数据库错误
+PASS  XSS输入接收为普通文本  后端未执行脚本，前端转义展示
+PASS  分页参数有上限  size=999 实际返回 5 条（上限30）
+PASS  关键接口鉴权  无token=401，有token=200
+PASS  敏感字段不外泄  响应无 password_hash/成本价
+PASS  昵称脱敏  问答列表昵称中间打码
+PASS  token签名校验(防越权)  篡改token=401
+PASS  接口限流生效  第 51 次请求返回 429（每IP每分钟60次）
+
+==== 自测结果：10/10 PASS ====
