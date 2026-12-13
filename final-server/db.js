@@ -78,10 +78,10 @@ if (artCount === 0) {
     VALUES (?, ?, ?, ?, ?, ?, ?, 1)`)
   const seed = [
     ['每天八杯水的科学真相', '喝水这件小事，其实大有学问。', '人体约 60% 由水构成……本文用博士 levels 的视角解释饮水与代谢的关系。', '/assets/images/cover_01.webp', 1, '/assets/audio/narration_water_v1_tts.mp3', 128],
-    ['外卖怎么点才健康', '点外卖也能吃得均衡，关键在于搭配。', '选择蒸煮而非油炸，主食粗细搭配，多加一份蔬菜。', '/assets/images/cover_02.webp', 1, '', 96],
-    ['熬夜之后身体发生了什么', '熬夜不是"晚睡"那么简单。', '熬夜会打乱昼夜节律，影响激素分泌与免疫……', '/assets/images/cover_03.webp', 3, '/assets/audio/narration_sleep_v1_tts.mp3', 210],
-    ['久坐一小时身体在悄悄改变', '久坐是新型吸烟？', '每坐 30–45 分钟起身活动 3–5 分钟，有助于改善循环。', '/assets/images/cover_04.webp', 2, '', 75],
-    ['科学睡眠：睡够 8 小时还不够', '睡眠质量比时长更重要。', '深睡眠比例、入睡潜伏期、睡眠连续性都是关键指标。', '/assets/images/poster_health_week.webp', 3, '/assets/audio/narration_sleep_v1_tts.mp3', 143]
+    ['外卖怎么点才健康', '点外卖也能吃得均衡，关键在于搭配。', '选择蒸煮而非油炸，主食粗细搭配，多加一份蔬菜。', '/assets/images/cover_04.webp', 1, '/assets/audio/narration_takeout_v1_tts.mp3', 96],
+    ['熬夜之后身体发生了什么', '熬夜不是"晚睡"那么简单。', '熬夜会打乱昼夜节律，影响激素分泌与免疫……', '/assets/images/cover_02.webp', 3, '/assets/audio/narration_sleep_v1_tts.mp3', 210],
+    ['久坐一小时身体在悄悄改变', '久坐是新型吸烟？', '每坐 30–45 分钟起身活动 3–5 分钟，有助于改善循环。', '/assets/images/cover_03.webp', 2, '/assets/audio/narration_sedentary_v1_tts.mp3', 75],
+    ['科学睡眠：睡够 8 小时还不够', '睡眠质量比时长更重要。', '深睡眠比例、入睡潜伏期、睡眠连续性都是关键指标。', '/assets/images/cover_05_sleep.webp', 3, '/assets/audio/narration_sleep_v1_tts.mp3', 143]
   ]
   seed.forEach(row => insertArt.run(...row))
 }
