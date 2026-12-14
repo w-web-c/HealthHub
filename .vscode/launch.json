@@ -1,0 +1,52 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "① 后端 final-server (Attach 9229)",
+      "type": "node",
+      "request": "attach",
+      "port": 9229,
+      "restart": true,
+      "skipFiles": ["<node_internals>/**", "**/node_modules/**"]
+    },
+    {
+      "name": "② 后端 final-server (Launch 新进程)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/final-server/app.js",
+      "cwd": "${workspaceFolder}/final-server",
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**", "**/node_modules/**"],
+      "env": { "NODE_ENV": "development" }
+    },
+    {
+      "name": "③ PC管理端 final-admin (Edge)",
+      "type": "pwa-chrome",
+      "request": "launch",
+      "url": "http://localhost:5173/",
+      "webRoot": "${workspaceFolder}/final-admin/src",
+      "runtimeExecutable": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+      "sourceMaps": true
+    },
+    {
+      "name": "④ 移动端H5 final-mobile (Edge)",
+      "type": "pwa-chrome",
+      "request": "launch",
+      "url": "http://localhost:8081/",
+      "webRoot": "${workspaceFolder}/final-mobile/src",
+      "runtimeExecutable": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+      "sourceMaps": true
+    }
+  ],
+  "compounds": [
+    {
+      "name": "三端联调 (后端+PC管理端+移动H5)",
+      "configurations": [
+        "① 后端 final-server (Attach 9229)",
+        "③ PC管理端 final-admin (Edge)",
+        "④ 移动端H5 final-mobile (Edge)"
+      ],
+      "stopAll": true
+    }
+  ]
+}

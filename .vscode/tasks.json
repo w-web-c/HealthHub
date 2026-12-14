@@ -1,0 +1,32 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "启动后端 (调试模式 9229)",
+      "type": "shell",
+      "command": "node --inspect=9229 app.js",
+      "options": { "cwd": "${workspaceFolder}/final-server" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "启动PC管理端 (5173)",
+      "type": "shell",
+      "command": "npm run dev -- --host 0.0.0.0",
+      "options": { "cwd": "${workspaceFolder}/final-admin" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "启动移动端H5 (8081)",
+      "type": "shell",
+      "command": "npx uni -p h5 --host 0.0.0.0 --port 8081",
+      "options": { "cwd": "${workspaceFolder}/final-mobile" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    }
+  ]
+}
